@@ -1,0 +1,34 @@
+<%= form_with model: kitten do |form| %>
+  <% if kitten.errors.any? %>
+    <div>
+      <h2><%= pluralize(kitten.errors.count, "error") %> prevented this kitten from being saved:</h2>
+      <ul>
+        <% kitten.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :age %>
+    <%= form.number_field :age, min: 0 %>
+  </div>
+
+  <div>
+    <%= form.label :cuteness %>
+    <%= form.number_field :cuteness, min: 0 %>
+  </div>
+
+  <div>
+    <%= form.label :softness %>
+    <%= form.number_field :softness, min: 0 %>
+  </div>
+
+  <%= form.submit %>
+<% end %>

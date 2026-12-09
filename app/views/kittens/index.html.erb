@@ -1,0 +1,23 @@
+<h1>All Kittens</h1>
+
+<%= link_to "Add a kitten", new_kitten_path %>
+
+<% if @kittens.any? %>
+  <ul>
+    <% @kittens.each do |kitten| %>
+      <li>
+        <strong><%= link_to kitten.name, kitten_path(kitten) %></strong>
+        (Age: <%= kitten.age %>)
+
+        <%= link_to "Edit", edit_kitten_path(kitten) %>
+
+        <%= button_to "Delete",
+                      kitten_path(kitten),
+                      method: :delete,
+                      form: { data: { turbo_confirm: "Are you sure?" } } %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No kittens have been added yet.</p>
+<% end %>
